@@ -19,4 +19,24 @@ b'eggs'
 'spam'
 
 ```
-  
+Two cautions here. First of all, your platform's default encoding is available in the sys module, but the encoding argument to bytes() is not optional, even though it is in str.decode() (and bytes.decode()). Second, although str() does not require the encoding argument like bytes() does, leaving it off in str() calls does not mean it defaults -- instead, a str() without an encoding returns the bytes object's print string, not its str converted form (this is usually not what you'll want!). Assuming B and S are still as in the prior listing:
+
+```python
+>>> import sys
+>>> sys.platform                         # underlying platform
+'win32'
+>>> sys.getdefaultencoding()             # default encoding for str here
+'utf-8'
+
+>>> bytes(S)
+TypeError: string argument without an encoding
+
+>>> str(B)                               # str without encoding
+"b'spam'"                                # print string, not conversion!
+>>> len(str(B))
+7
+
+>>> len(str(B, encoding='ascii'))        # use encoding to convert to str
+4
+
+```
