@@ -1,4 +1,6 @@
 
+## Conversions
+
 * str.encode() as well as bytes(S, encoding) create a bytes from a str
 * bytes.decode() as well as str(B, encoding) create a str from a bytes
 
