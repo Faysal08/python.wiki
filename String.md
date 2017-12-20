@@ -42,3 +42,5 @@ TypeError: string argument without an encoding
 4
 
 ```
+
+[FOR MORE INFORMATION](http://learning-python.com/strings30.html)
